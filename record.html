@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grain Record Card</title>
+  <link rel="stylesheet" href="record.css">
+ 
+</head>
+<body>
+  
+  <div class="hero-name">
+     <a href="index.html" class="home-box"><img src="icon/home.svg" alt="" class="home-icon"/></a>
+    <div class="title-stack"><h4>Records</h4>
+    </div> 
+    <span class="space"></span>
+  </div>
+   <div class="search">
+    <img src="icon/search.svg" alt="" />
+    <input type="search" name="" id="search-filter" class="seearch" placeholder="Search By Customer Name..."/>
+   </div>
+<div class="contenr">
+  <div class="stats-row">
+    <div class="card-item">
+      <div class="icon-box">
+        <img src="icon/total-en.png" alt="total-en.png" class="card-icon" />
+      </div>
+      <div class="title">Total Entries</div>
+      <div class="value" id="entry">#25</div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="card-item">
+      <div class="icon-box">
+        <img src="icon/wazan.png" alt="t" class="card-ico" />
+      </div>
+      <div class="title">Total Wheat</div>
+      <div class="value" id="wazan">45<span>Kg</span></div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="card-item">
+      <div class="icon-box">
+        <img src="icon/wheat.png" alt="" class="card-icon" />
+      </div>
+      <div class="title">Total Amount</div>
+      <div class="value" id="pay">67<span>Rs</span></div>
+    </div>
+  </div>
+</div>
+
+
+<div id="cards-container">
+  <div class="display-card">
+
+    <div class="display">
+      <div class="top-card">
+        <div class="user-left">
+          <div class="circle">
+            <img src="icon/row-per.png" alt="User">
+          </div>
+          <h3 class="user-name">Ali Hasan</h3>
+        </div>
+      </div>  
+      <div class="flex">
+        <div class="top-right">
+            Bag#1
+       </div>
+     
+        <div class="paid unpaid"> </div>
+      </div>  
+    </div>
+    
+
+    <!-- درمیانی حصہ: 4 باکسز والی گرڈ -->
+    <div class="grid">
+
+      <div class="grid-box">
+        <img src="icon/wazan.png" alt="" class="center-icon" />
+        <div class="stat-text">
+          <span class="num">00Kg</span>
+          <h4>Total Wazan</h4>
+        </div>
+      </div>
+
+      <div class="grid-box">
+        <img src="icon/lev.png" alt="" class="center-icon" />
+        <div class="stat-text">
+          <span class="num">00Kg</span>
+          <h4>Atta Takken</h4>
+        </div>
+      </div>
+
+      <div class="grid-box">
+        <img src="icon/wazan.png" alt="" class="center-icon" />
+        <div class="stat-text">
+          <span class="num">00Kg</span>
+          <h4>Total Atta</h4>
+        </div>
+      </div>
+
+      <div class="grid-box">
+        <img src="icon/wheat.png" alt="" class="center-icon" />
+        <div class="stat-text">
+          <span class="num">00Rs</span>
+          <h4>Amount</h4>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- نچلا حصہ: بائیں طرف تاریخ/وقت اور دائیں طرف 3 ایکشن بٹن -->
+    <div class="bottom-bar">
+      <div class="bottom-left">
+        <img src="icon/calendar.svg" alt="Calendar" />
+        <span class="date">09:11:2026</span>
+        <span class="time">10:00</span>
+      </div>
+
+      <div class="card-actions">
+        <button class="action-btn take-btn" data-action="take" title="Move/Take">
+          <img src="icon/wazan.png" alt="Take">
+        </button>
+
+        <button class="action-btn edit-btn" data-action="edit" title="Edit">
+          <img src="icon/edit.svg" alt="Edit">
+        </button>
+
+        <button class="action-btn delete-btn" data-action="delete" title="Delete">
+          <img src="icon/delet.svg" alt="Delete">
+        </button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+  <script src="sync.js"></script>
+  
+  <script src="new.js"></script>
+</body>
+</html>

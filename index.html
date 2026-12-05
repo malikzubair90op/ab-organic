@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ahmad Bilal - Atta Chakki</title>
+  <link rel="icon" type="image/png" href="">
+
+  <style>
+    body {
+      background-color: #FAF7EF;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: #0b3c29;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Top-left three-line navigation bar & dropdown */
+    .top-nav-bar {
+      width:0 auto;
+      max-width: 420px;
+      margin: 12px auto 0;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      position: relative;
+      z-index: 60;
+    }
+
+    .menu-toggle-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background-color: #ffffff;
+      border: 1px solid #d9e5de;
+      color: #005232;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0, 82, 50, 0.06);
+      transition: background-color 0.15s ease, transform 0.12s ease;
+    }
+    
+  
+
+
+    .menu-toggle-btn:active {
+      transform: scale(0.95);
+      background-color: #eaf3ed;
+    }
+
+    .menu-toggle-btn svg {
+      width: 20px;
+      height: 20px;
+      display: block;
+    }
+
+    .top-dropdown-menu {
+      position: absolute;
+      top: 46px;
+      left: 0;
+      width: 215px;
+      background-color: #ffffff;
+      border: 1px solid #d9e5de;
+      border-radius: 14px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+      padding: 6px;
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      z-index: 70;
+    }
+
+    .top-dropdown-menu.open {
+      display: flex;
+    }
+
+    .menu-action-item {
+      width: 100%;
+      padding: 10px 12px;
+      border: none;
+      border-radius: 10px;
+      background-color: transparent;
+      color: #0b3c29;
+      font-size: 13px;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: background-color 0.15s ease;
+    }
+
+    .menu-action-item:hover {
+      background-color: #f3f8f5;
+    }
+
+    .menu-action-item.reset-item {
+      color: #b91c1c;
+    }
+
+    .menu-action-item.reset-item:hover {
+      background-color: #fef2f2;
+    }
+
+    /* Confirmation card overlay for Reset, Share, and Import */
+    .action-confirm-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 120;
+    }
+
+    .action-confirm-backdrop.open {
+      display: flex;
+    }
+
+    .action-confirm-card {
+      width: 100%;
+      max-width: 340px;
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 18px;
+      border: 1px solid #dce6e0;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.2);
+    }
+
+    .action-confirm-card h4 {
+      font-size: 16px;
+      font-weight: 700;
+      color: #005232;
+      margin-bottom: 6px;
+    }
+
+    .action-confirm-card p {
+      font-size: 13px;
+      color: #4b5563;
+      line-height: 1.45;
+      margin-bottom: 16px;
+    }
+
+    .action-confirm-buttons {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .confirm-cancel-btn {
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid #d1d5db;
+      background: #f9fafb;
+      color: #374151;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .confirm-proceed-btn {
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: none;
+      background: #005232;
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .confirm-proceed-btn.danger {
+      background: #b91c1c;
+    }
+
+    .menu-status-msg {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: #005232;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 999px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 150;
+      white-space: nowrap;
+    }
+
+    .menu-status-msg.show {
+      opacity: 1;
+    }
+
+    .hero-name h1 {
+      /*text-align: center;
+      color: #005232;
+      margin-top: 15px;
+      */
+
+    line-height: 1.15;
+    padding-block: 4px;
+    margin-bottom: 2px;
+
+
+    }
+
+    .hero-name h2 {
+      text-align: center;
+      color: #B28F42;
+      margin-top: 0px;
+      line-height: 0.8;
+      margin-bottom: 15px;
+    }
+
+    .hero-card {
+      width: 90%;
+      max-width: 420px;
+      margin: 0 auto;
+    }
+
+    .hero-card img {
+      height: 150px;
+      width: 100%;
+      
+      border-radius: 16px;
+      display: block;
+    }
+
+    .contenr {
+      background-color: #ffffff;
+      width: 90%;
+      max-width: 420px;
+      margin: 20px auto 4px;
+      padding: 18px 10px 10px;
+      border-radius: 16px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+      border: 1px solid #f0f0f0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .stats-row {
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+    }
+
+    .card-item {
+      text-align: center;
+      flex: 1;
+    }
+
+    .card-icon {
+      width: 80px;
+      height: 50px;
+      object-fit: contain;
+      margin-bottom: 5px;
+    }
+
+    .card-ico {
+      width: 100px;
+      height: 50px;
+      object-fit: contain;
+      margin-bottom: 5px;
+    }
+
+    .card-item .title {
+      font-size: 13px;
+      color: #0b3c29;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .card-item .value {
+      font-size: 16px;
+      color: #0b3c29;
+      font-weight: 700;
+    }
+
+    .divider {
+      width: 1px;
+      height: 90px;
+      background-color: #dcdcdc;
+    }
+
+    .bottom-right-controls {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      margin-top: 0px;
+      margin-right: 18px;
+      padding-right: 4px;
+    }
+
+    .mini-icon-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 4px;
+      border: 1px solid #dce6e0;
+      background-color: #f6faf7;
+      color: #005232;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      transition: background-color 0.15s ease, transform 0.12s ease;
+    }
+
+    .mini-icon-btn:active {
+      transform: scale(0.92);
+      background-color: #e4efe8;
+    }
+
+    .mini-icon-btn svg {
+      width: 13px;
+      height: 13px;
+      display: block;
+    }
+
+    .bouton {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      background-color: #ffffff;
+      gap: 10px;
+      border-radius: 20px;
+      width: 90%;
+      max-width: 420px;
+      margin: 16px auto 24px;
+      box-sizing: border-box;
+    }
+
+    .action-btn {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 120px;
+      width: 100%;
+      min-width: 0;
+      box-sizing: border-box;
+      background-color: #005232;
+      border: 2px solid #D8A83E;
+      border-radius: 20px;
+      text-decoration: none;
+    }
+
+    .action-btn h3,
+    .action-btn p,
+    .action-btn span {
+      color: #F7F5ED;
+    }
+
+    .action-btn img {
+      height: 50px;
+      width: 50px;
+    }
+    
+  .top-nav-row {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  width: 90%;
+  max-width: 420px;
+  min-height: 64px;
+  margin: 12px auto 0;
+  gap: 8px;
+}
+
+  </style>
+</head>
+<body>
+
+  <!-- Top-Left Three-Line 
+    Navigation Bar -->
+<div class="top-nav-row">
+  <div class="top-nav-bar" id="topNavWrapper">
+   
+   <button type="button" id="threeLineMenuBtn" class="menu-toggle-btn" aria-label="Open Menu" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="3" y1="6" x2="21" y2="6"/>
+        <line x1="3" y1="12" x2="21" y2="12"/>
+        <line x1="3" y1="18" x2="21" y2="18"/>
+      </svg>
+    </button>
+
+    <div id="topNavDropdown" class="top-dropdown-menu" role="menu">
+      <button type="button" id="resetAllDataBtn" class="menu-action-item reset-item" role="menuitem">
+        <span>Reset All Data</span>
+      </button>
+      <button type="button" id="shareAllDataBtn" class="menu-action-item" role="menuitem">
+        <span>Share All Data</span>
+      </button>
+      <button type="button" id="importAllDataBtn" class="menu-action-item" role="menuitem">
+        <span>Import All Data</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Hidden JSON File Input for Import -->
+  <input type="file" id="importBackupFileInput" accept=".json,application/json" style="display: none;" />
+
+  <div class="hero-name">
+    <h1>Ahmad Bilal</h1>
+    <h2>Atta chakki</h2>
+  </div>
+</div>
+
+<div class="hero-card">
+  <img src="icon/hero.png" alt="Hero" />
+</div>
+
+<div class="contenr">
+  <div class="stats-row">
+    <div class="card-item">
+      <img src="icon/total-en.png" alt="Total Entries" class="card-icon">
+      <div class="title">Total Entries</div>
+      <div id="homeTotalEntries" class="value">***</div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="card-item">
+      <img src="icon/wazan.png" alt="Total Wheat" class="card-ico">
+      <div class="title">Total Wheat</div>
+      <div id="homeTotalWheat" class="value">***</div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="card-item">
+      <img src="icon/wheat.png" alt="Total Amount" class="card-icon">
+      <div class="title">Total Amount</div>
+      <div id="homeTotalAmount" class="value">***</div>
+    </div>
+  </div>
+</div>
+
+<div class="bottom-right-controls">
+  <!-- Eye SVG (single tap): cross line when hidden (***), clean eye when visible -->
+  <button type="button" id="eyeToggleBtn" class="mini-icon-btn" aria-label="Toggle Visibility" aria-pressed="true">
+    <span id="eyeSvgContainer">
+      <img src="icon/eye.svg" alt="Toggle Visibility" />
+    </span>
+  </button>
+</div>
+
+<div class="bouton">
+  <a href="new-entry.html" class="action-btn">
+    <img src="icon/new.png" alt="New Entry" />
+    <h3>New Entry</h3>
+    <p>Add customer</p>
+  </a>
+  <a href="record.html" class="action-btn">
+    <img src="icon/record.png" alt="Records">
+    <h3>Records</h3>
+    <p>Customer history</p>
+  </a>
+  <a href="Monthly.html" class="action-btn">
+    <img src="icon/month.png" alt="Monthly Record" />
+    <h3>Monthly Record</h3>
+    <p>Monthly summary</p>
+  </a>
+  <a href="take.html" class="action-btn">
+    <img src="icon/take.png" alt="Atta Takken" />
+    <h3>Atta Takken</h3>
+    <p>Takken record</p>
+  </a>
+</div>
+
+<!-- Confirmation Card Modal for Reset / Share / Import -->
+<div id="actionConfirmModal" class="action-confirm-backdrop" role="dialog" aria-modal="true" aria-labelledby="actionConfirmTitle">
+  <div class="action-confirm-card">
+    <h4 id="actionConfirmTitle">Confirm Action</h4>
+    <p id="actionConfirmDesc">Are you sure?</p>
+    <div class="action-confirm-buttons">
+      <button type="button" id="actionConfirmCancelBtn" class="confirm-cancel-btn">Cancel</button>
+      <button type="button" id="actionConfirmProceedBtn" class="confirm-proceed-btn">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<div id="menuToast" class="menu-status-msg"></div>
+   
+
+  <script>
+    
+    const STORAGE_KEYS = {
+  ACTIVE: "customerRecords",
+  TAKEN: "takenCustomerRecords",
+  MONTHLY: "monthlyReportRecords",
+  LIFETIME: "lifetimeTotals",
+  PRIVACY: "homePrivacyHidden"
+};
+
+const EYE_OFF_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" x2="22" y1="2" y2="22"/></svg>`;
+
+const EYE_ON_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>`;
+
+
+function readJson(key, fallback) {
+  try {
+    const raw = localStorage.getItem(key);
+    return raw ? JSON.parse(raw) : fallback;
+  } catch (e) {
+    return fallback;
+  }
+}
+
+function writeJson(key, value) {
+  localStorage.setItem(key, JSON.stringify(value));
+}
+
+function getLifetimeTotals() {
+  const t = readJson(STORAGE_KEYS.LIFETIME, { entries: 0, wheat: 0, amount: 0 });
+  return {
+    entries: Math.max(0, Number(t.entries) || 0),
+    wheat: Math.max(0, Number(t.wheat) || 0),
+    amount: Math.max(0, Number(t.amount) || 0)
+  };
+}
+
+function saveLifetimeTotals(totals) {
+  writeJson(STORAGE_KEYS.LIFETIME, {
+    entries: Math.max(0, Number(totals.entries) || 0),
+    wheat: Math.max(0, Number(totals.wheat) || 0),
+    amount: Math.max(0, Number(totals.amount) || 0)
+  });
+}
+
+function isPrivacyHidden() {
+  const val = localStorage.getItem(STORAGE_KEYS.PRIVACY);
+
+  if (val === null) {
+    return true;
+  } else if (val === "false") {
+    return false;
+  } else {
+    return true;
+  }
+}
+
+function setPrivacyHidden(hidden) {
+  localStorage.setItem(STORAGE_KEYS.PRIVACY, String(hidden));
+}
+
+function renderHomeTotalsCard() {
+  const totals = getLifetimeTotals();
+  const hidden = isPrivacyHidden();
+
+  const entriesEl = document.getElementById("homeTotalEntries");
+  const wheatEl = document.getElementById("homeTotalWheat");
+  const amountEl = document.getElementById("homeTotalAmount");
+  const eyeBtn = document.getElementById("eyeToggleBtn");
+  const eyeSvgContainer = document.getElementById("eyeSvgContainer");
+
+  if (entriesEl) entriesEl.textContent = hidden ? "****" : `${totals.entries}`;
+  if (wheatEl) {
+    wheatEl.innerHTML = hidden
+      ? "****"
+      : `${totals.wheat} <span style="font-size: 11px;">Kg</span>`;
+  }
+  if (amountEl) {
+    amountEl.innerHTML = hidden
+      ? "****"
+      : `${totals.amount} <span style="font-size: 11px;">Rs</span>`;
+  }
+
+  if (eyeBtn) {
+    eyeBtn.setAttribute("aria-pressed", String(hidden));
+  }
+  if (eyeSvgContainer) {
+    eyeSvgContainer.innerHTML = hidden ? EYE_OFF_SVG : EYE_ON_SVG;
+  }
+}
+
+
+
+
+function buildBackupPayload() {
+  return {
+    app: "Ahmad Bilal Atta Chakki",
+    exportedAt: new Date().toISOString(),
+    customerRecords: readJson(STORAGE_KEYS.ACTIVE, []),
+    takenCustomerRecords: readJson(STORAGE_KEYS.TAKEN, []),
+    monthlyReportRecords: readJson(STORAGE_KEYS.MONTHLY, []),
+    lifetimeTotals: getLifetimeTotals()
+  };
+}
+
+function getRecordUniqueKey(item, fallbackIndex) {
+  if (item && item.id) return String(item.id);
+  return [
+    item?.name || "",
+    item?.phone || "",
+    item?.weight || "",
+    item?.totalAmount || "",
+    item?.timestamp || item?.date || fallbackIndex
+  ].join("|");
+}
+
+function mergeRecordsWithoutDuplicates(existingList, incomingList) {
+  const safeExisting = Array.isArray(existingList) ? existingList : [];
+  const safeIncoming = Array.isArray(incomingList) ? incomingList : [];
+
+  const seenKeys = new Set(
+    safeExisting.map((item, idx) => getRecordUniqueKey(item, idx))
+  );
+
+  const merged = [...safeExisting];
+  const newlyAdded = [];
+
+  safeIncoming.forEach((item, idx) => {
+    const key = getRecordUniqueKey(item, idx);
+    if (!seenKeys.has(key)) {
+      seenKeys.add(key);
+      merged.push(item);
+      newlyAdded.push(item);
+    }
+  });
+
+  return { merged, newlyAdded };
+}
+
+function mergeBackupIntoApp(parsed) {
+  const currentActive = readJson(STORAGE_KEYS.ACTIVE, []);
+  const currentTaken = readJson(STORAGE_KEYS.TAKEN, []);
+  const currentMonthly = readJson(STORAGE_KEYS.MONTHLY, []);
+  const currentLifetime = getLifetimeTotals();
+
+  const activeResult = mergeRecordsWithoutDuplicates(currentActive, parsed.customerRecords);
+  const takenResult = mergeRecordsWithoutDuplicates(currentTaken, parsed.takenCustomerRecords);
+  const monthlyResult = mergeRecordsWithoutDuplicates(currentMonthly, parsed.monthlyReportRecords);
+
+  const addedStatsSource = monthlyResult.newlyAdded.length > 0
+    ? monthlyResult.newlyAdded
+    : activeResult.newlyAdded;
+
+  let addedEntries = 0;
+  let addedWheat = 0;
+  let addedAmount = 0;
+
+  addedStatsSource.forEach((rec) => {
+    addedEntries += 1;
+    addedWheat += Number(rec?.weight) || 0;
+    addedAmount += Number(rec?.totalAmount) || 0;
+  });
+
+  writeJson(STORAGE_KEYS.ACTIVE, activeResult.merged);
+  writeJson(STORAGE_KEYS.TAKEN, takenResult.merged);
+  writeJson(STORAGE_KEYS.MONTHLY, monthlyResult.merged);
+
+  saveLifetimeTotals({
+    entries: currentLifetime.entries + addedEntries,
+    wheat: currentLifetime.wheat + addedWheat,
+    amount: currentLifetime.amount + addedAmount
+  });
+
+  return {
+    addedCount:
+      activeResult.newlyAdded.length +
+      takenResult.newlyAdded.length +
+      monthlyResult.newlyAdded.length
+  };
+}
+
+let pendingMenuAction = null;
+
+function openConfirmationCard(actionType) {
+  pendingMenuAction = actionType;
+  const modal = document.getElementById("actionConfirmModal");
+  const titleEl = document.getElementById("actionConfirmTitle");
+  const descEl = document.getElementById("actionConfirmDesc");
+  const proceedBtn = document.getElementById("actionConfirmProceedBtn");
+
+  proceedBtn?.classList.remove("danger");
+
+  if (actionType === "reset") {
+    if (titleEl) titleEl.textContent = "Reset All Data?";
+    if (descEl) descEl.textContent = "This will clear customerRecords, takenCustomerRecords, monthlyReportRecords, and lifetimeTotals.";
+    if (proceedBtn) {
+      proceedBtn.textContent = "Reset";
+      proceedBtn.classList.add("danger");
+    }
+  } else if (actionType === "share") {
+    if (titleEl) titleEl.textContent = "Share All Data?";
+    if (descEl) descEl.textContent = "Export a JSON backup containing customerRecords, takenCustomerRecords, monthlyReportRecords, and lifetimeTotals.";
+    if (proceedBtn) proceedBtn.textContent = "Share";
+  } else if (actionType === "import") {
+    if (titleEl) titleEl.textContent = "Import All Data?";
+    if (descEl) descEl.textContent = "Merge a JSON backup file into customerRecords, takenCustomerRecords, monthlyReportRecords, and lifetimeTotals.";
+    if (proceedBtn) proceedBtn.textContent = "Choose File";
+  }
+
+  modal?.classList.add("open");
+}
+
+function closeConfirmationCard() {
+  pendingMenuAction = null;
+  document.getElementById("actionConfirmModal")?.classList.remove("open");
+}
+
+function closeThreeLineMenu() {
+  document.getElementById("topNavDropdown")?.classList.remove("open");
+  document.getElementById("threeLineMenuBtn")?.setAttribute("aria-expanded", "false");
+}
+
+async function executeShareBackup() {
+  const backupText = JSON.stringify(buildBackupPayload(), null, 2);
+
+  if (navigator.share) {
+    try {
+      const file = new File([backupText], "atta-chakki-backup.json", { type: "application/json" });
+      await navigator.share({
+        title: "Ahmad Bilal Atta Chakki Backup",
+        files: [file]
+      });
+      showMenuToast("Backup shared");
+      return;
+    } catch (err) {
+      if (err && err.name === "AbortError") return;
+    }
+  }
+
+  try {
+    const tempArea = document.createElement("textarea");
+    tempArea.value = backupText;
+    tempArea.style.position = "fixed";
+    tempArea.style.opacity = "0";
+    document.body.appendChild(tempArea);
+    tempArea.select();
+    document.execCommand("copy");
+    document.body.removeChild(tempArea);
+  } catch (err) {}
+
+  const blob = new Blob([backupText], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "atta-chakki-backup.json";
+  link.click();
+  URL.revokeObjectURL(url);
+  showMenuToast("Backup copied & downloaded");
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  // ہر بار ایپ/صفحہ کھلنے پر ڈیفالٹ میں سٹارز (hidden = true) سیٹ کر دیں
+  setPrivacyHidden(true);
+
+  const menuBtn = document.getElementById("threeLineMenuBtn");
+  const menuDropdown = document.getElementById("topNavDropdown");
+  const menuWrapper = document.getElementById("topNavWrapper");
+  const resetBtn = document.getElementById("resetAllDataBtn");
+  const shareBtn = document.getElementById("shareAllDataBtn");
+  const importBtn = document.getElementById("importAllDataBtn");
+  const fileInput = document.getElementById("importBackupFileInput");
+  const cancelConfirmBtn = document.getElementById("actionConfirmCancelBtn");
+  const proceedConfirmBtn = document.getElementById("actionConfirmProceedBtn");
+  const eyeBtn = document.getElementById("eyeToggleBtn");
+
+  menuBtn?.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const isOpen = menuDropdown.classList.toggle("open");
+    menuBtn.setAttribute("aria-expanded", String(isOpen));
+  });
+
+  document.addEventListener("click", (e) => {
+    if (!menuWrapper?.contains(e.target)) {
+      closeThreeLineMenu();
+    }
+  });
+
+  resetBtn?.addEventListener("click", () => {
+    closeThreeLineMenu();
+    openConfirmationCard("reset");
+  });
+
+  shareBtn?.addEventListener("click", () => {
+    closeThreeLineMenu();
+    openConfirmationCard("share");
+  });
+
+  importBtn?.addEventListener("click", () => {
+    closeThreeLineMenu();
+    openConfirmationCard("import");
+  });
+
+  cancelConfirmBtn?.addEventListener("click", () => {
+    closeConfirmationCard();
+  });
+
+  proceedConfirmBtn?.addEventListener("click", async () => {
+    const currentAction = pendingMenuAction;
+    closeConfirmationCard();
+
+    if (currentAction === "reset") {
+      writeJson(STORAGE_KEYS.ACTIVE, []);
+      writeJson(STORAGE_KEYS.TAKEN, []);
+      writeJson(STORAGE_KEYS.MONTHLY, []);
+      saveLifetimeTotals({ entries: 0, wheat: 0, amount: 0 });
+      renderHomeTotalsCard();
+      showMenuToast("All data reset");
+    } else if (currentAction === "share") {
+      await executeShareBackup();
+    } else if (currentAction === "import") {
+      fileInput?.click();
+    }
+  });
+
+  fileInput?.addEventListener("change", (event) => {
+    const file = event.target.files?.[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      try {
+        const parsed = JSON.parse(String(e.target.result || "{}"));
+
+        const hasAnyArray =
+          Array.isArray(parsed.customerRecords) ||
+          Array.isArray(parsed.takenCustomerRecords) ||
+          Array.isArray(parsed.monthlyReportRecords);
+
+        if (!parsed || typeof parsed !== "object" || !hasAnyArray) {
+          throw new Error("Invalid backup structure");
+        }
+
+        const { addedCount } = mergeBackupIntoApp(parsed);
+        renderHomeTotalsCard();
+        showMenuToast(
+          addedCount > 0
+            ? `Merged ${addedCount} new item(s)`
+            : "No new items to merge"
+        );
+      } catch (err) {
+        showMenuToast("Invalid JSON backup file");
+      } finally {
+        fileInput.value = "";
+      }
+    };
+    reader.readAsText(file);
+  });
+
+  eyeBtn?.addEventListener("click", () => {
+    setPrivacyHidden(!isPrivacyHidden());
+    renderHomeTotalsCard();
+  });
+
+  renderHomeTotalsCard();
+});
+
+window.addEventListener("storage", renderHomeTotalsCard);
+window.addEventListener("pageshow", () => {
+  setPrivacyHidden(true);
+  renderHomeTotalsCard();
+});
+  
+  </script>
+</body>
+</html>

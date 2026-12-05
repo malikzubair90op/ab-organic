@@ -1,0 +1,858 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>New Entry</title>
+
+  <style>
+
+/* =========================
+   1. Global Settings
+========================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  background-color: #FAF7EF;
+  overflow-x: hidden;
+  color: #26352D;
+  font-family: Arial, sans-serif;
+}
+
+.hero-name {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 500px;
+  margin-top: 10px;
+  padding: 0 16px;
+  box-sizing: border-box;
+}
+
+.home-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  background-color: #eaf3ec;
+  border-radius: 4px;
+  text-decoration: none;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.home-box:hover {
+  background-color: #dcebe0;
+}
+
+.home-box:active {
+  transform: scale(0.95);
+}
+
+.home-icon {
+  display: block;
+  width: 20px;
+  height: 20px;
+}
+
+.title-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.title-stack h2,
+.title-stack h4 {
+  color: #005232 ;
+  margin: 2px;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.title-stack h2 {
+  font-size: 25px;
+}
+
+.title-stack h4 {
+  margin-top: 5px;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.nav-spacer {
+  width: 24px;
+  flex-shrink: 0;
+}
+
+
+
+
+/* =========================
+   3. Main Container
+========================= */
+
+.main-container {
+  width: min(900px, calc(100% - 32px));
+  margin: 0 auto;
+  margin-top: 20px;
+  padding: 20px;
+  background-color: #FFFFFF;
+  border-radius: 14px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.main-container form {
+  width: 100%;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+
+  gap: 15px;
+  align-items: center;
+}
+
+
+/* =========================
+   4. Bag Number
+========================= */
+
+.bag {
+  grid-column: 1 / -1;
+  justify-self: end;
+
+  height: 28px;
+  width: 70px;
+
+  background-color: #E9F6E5;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  border-top-left-radius: 10px;
+  border-bottom-right-radius: 8px;
+
+  font-size: 12px;
+  font-weight: bold;
+  color: #005232;
+
+  margin: 0;
+}
+
+
+/* =========================
+   5. Input Rows
+========================= */
+
+.input-row {
+  display: flex;
+  align-items: center;
+
+  width: 100%;
+  min-width: 0;
+
+  padding: 0;
+  margin: 0;
+
+  gap: 10px;
+}
+
+
+/* =========================
+   6. Circle Icons
+========================= */
+
+.circle {
+  flex: 0 0 48px;
+
+  width: 48px;
+  height: 48px;
+
+  background-color: #E9F6E5;
+
+  border-radius: 50%;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  overflow: hidden;
+}
+
+.icon {
+  width: 29px;
+  height: 29px;
+  object-fit: contain;
+}
+
+
+/* =========================
+   7. Fieldset
+========================= */
+
+.main-container fieldset {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  height: 54px;
+
+  display: flex;
+  align-items: center;
+
+  border: 1px solid #DCE5DC;
+  border-radius: 10px;
+
+  padding: 0 10px 0 8px;
+
+  transition: border-color 0.2s ease;
+}
+
+.main-container legend {
+  padding: 0 5px;
+  margin-left: 5px;
+
+  font-size: 12px;
+  color: #005232;
+}
+
+.main-container fieldset:focus-within {
+  border: 2px solid #005232;
+}
+
+
+/* =========================
+   8. Input Fields
+========================= */
+
+.main-container input {
+  width: 100%;
+  min-width: 0;
+
+  border: none;
+  outline: none;
+
+  background: transparent;
+
+  font-size: 15px;
+  color: #26352D;
+}
+
+.main-container input::placeholder {
+  color: #9A9A9A;
+}
+
+.main-container fieldset input {
+  padding-left: 5px;
+}
+
+
+/* =========================
+   9. Input Wrapper
+========================= */
+
+.warpper {
+  display: flex;
+  align-items: center;
+
+  flex: 1;
+  min-width: 0;
+
+  overflow: hidden;
+}
+
+.warpper input {
+  flex: 1;
+  min-width: 0;
+}
+
+
+/* =========================
+   10. Unit Box
+========================= */
+
+.unit-box {
+  background-color: #E9F6E5;
+
+  border-radius: 5px;
+
+  padding: 5px 9px;
+  margin: 5px 0 8px 5px;
+
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+
+/* =========================
+   11. Toggle Payment
+========================= */
+
+.toggle-container {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+
+  display: flex;
+
+  background-color: #E9F6E5;
+  border-radius: 12px;
+
+  overflow: hidden;
+  padding: 4px;
+  gap: 4px;
+}
+
+.toggle-container input[type="radio"] {
+  display: none;
+}
+
+#customer-name.input-error,
+#customer-name.input-error:focus {
+  border-color: #e63946;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(230, 57, 70, 0.25);
+}
+
+.toggle-btn {
+  flex: 1;
+
+  min-height: 42px;
+  padding: 8px 5px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  text-align: center;
+
+  font-size: 14px;
+  font-weight: 600;
+
+  color: #555;
+  border-radius: 10px;
+
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+
+/* Selected Options */
+
+#pegged:checked + label,
+#not-pegged:checked + label {
+  background-color: #005232;
+  color: #FFFFFF;
+}
+
+
+/* Keyboard Focus */
+
+#pegged:focus-visible + label,
+#not-pegged:focus-visible + label {
+  outline: 2px solid #D8A83E;
+}
+
+
+/* =========================
+   12. Calendar
+========================= */
+
+.calendar {
+  grid-column: 1 / -1;
+
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: 8px;
+
+  margin: 0 0 0 8px;
+
+  font-size: 14px;
+  color: #555;
+}
+
+.calendar img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+
+.min-line {
+  width: 1px;
+  height: 14px;
+  background-color: #EAEAEA;
+}
+
+
+/* =========================
+   13. Total Atta
+========================= */
+
+.total-atta {
+  grid-column: 1 / -1;
+}
+
+
+/* =========================
+   14. Save Button
+========================= */
+
+.save {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  width: min(100%, 300px);
+  height: 54px;
+
+  margin: 20px auto 25px;
+
+  color: #FFFFFF;
+  background-color: #005232;
+
+  border: 2px solid #D8A83E;
+  border-radius: 30px;
+
+  transition: all 0.2s ease;
+}
+
+
+
+
+.save button {
+  width: 100%;
+  height: 100%;
+
+  background: transparent;
+  border: none;
+
+  color: #FFFFFF;
+  font-size: 16px;
+
+  cursor: pointer;
+}
+
+.save:hover {
+  background-color: #004329;
+  transform: translateY(-2px);
+}
+
+.save:active {
+  transform: scale(0.97);
+}
+
+.save button:focus-visible {
+  outline: 2px solid #D8A83E;
+  outline-offset: -5px;
+}
+
+
+fieldset.has-error,
+fieldset.has-error:focus-within {
+  border-color: #dc2626 !important;
+  box-shadow: none !important;
+}
+
+fieldset.has-error legend {
+  color: #dc2626;
+}
+
+input.input-error {
+  border-color: #dc2626 !important;
+  box-shadow: none !important;
+  outline: none;
+}
+
+input.input-error::placeholder {
+  color: #dc2626 !important;
+  opacity: 1;
+}
+
+.menu-status-msg {
+  position: fixed;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: #005232;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: 999px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+  z-index: 150;
+  white-space: nowrap;
+  }
+
+.menu-status-msg.show {
+  opacity: 1;
+  }
+
+
+
+/* =========================
+   15. Tablet & Desktop
+========================= */
+
+@media screen and (min-width: 760px) {
+
+  .main-container {
+    padding: 26px;
+  }
+
+  .main-container form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    column-gap: 25px;
+    row-gap: 20px;
+  }
+
+  /* Full Width Items */
+
+  .bag,
+  .calendar,
+  .total-atta {
+    grid-column: 1 / -1;
+  }
+
+  /* Customer Name */
+
+  .input-row.first {
+    grid-column: 1 / -1;
+  }
+
+  /* Payment Status */
+
+  .input-row.payment-row {
+    grid-column: 1 / -1;
+  }
+
+  .input-row {
+    gap: 12px;
+  }
+
+  .save {
+    margin-top: 24px;
+  }
+
+}
+
+
+/* =========================
+   16. Small Mobile Screens
+========================= */
+
+@media screen and (max-width: 380px) {
+
+  .main-container {
+    width: calc(100% - 24px);
+    padding: 14px;
+  }
+
+  .input-row {
+    gap: 8px;
+  }
+
+  .circle {
+    flex: 0 0 42px;
+    width: 42px;
+    height: 42px;
+  }
+
+  .icon {
+    width: 25px;
+    height: 25px;
+  }
+
+  .main-container fieldset {
+    height: 52px;
+    padding: 0 7px;
+  }
+
+  .main-container fieldset input {
+    font-size: 14px;
+  }
+
+  .main-container legend {
+    font-size: 11px;
+  }
+
+  .toggle-btn {
+    font-size: 13px;
+  }
+
+  .calendar {
+    font-size: 13px;
+    gap: 6px;
+  }
+
+}
+
+
+/* =========================
+   17. Large Desktop
+========================= */
+
+@media screen and (min-width: 1200px) {
+
+  .main-container {
+    padding: 30px;
+  }
+
+  .main-container form {
+    column-gap: 35px;
+    row-gap: 22px;
+  }
+
+}
+
+  </style>
+</head>
+
+
+<body>
+
+  <div class="hero-name">
+   <a href="index.html" class="home-box"><span class="home-icon"><img src="icon/home.svg" alt="" /></span></a>
+    <div class="title-stack">
+    <span><h2>New Entry</h2></span>
+    <h4>Add customer</h4>
+    </div>
+    
+   <span class="space"></span>
+  </div>
+
+
+  <div class="main-container">
+
+    <form action="" id="entry-form">
+
+      <div class="bag">
+        <span id="bag-badge"></span>
+      </div>
+
+
+      <!-- Customer Name -->
+
+      <div class="input-row first">
+
+        <div class="circle">
+          <img class="icon" src="icon/row-per.png" alt="Customer">
+        </div>
+
+        <fieldset>
+          <legend>Customer Name</legend>
+
+          <input type="text"
+            id="customer-name"
+            name="customer-name"
+            placeholder="Enter customer name">
+
+        </fieldset>
+      </div>
+
+
+      <div class="line"></div>
+
+
+      <!-- Wheat Weight -->
+
+      <div class="input-row">
+
+        <div class="circle">
+          <img class="icon" src="icon/lev.png" alt="Wheat">
+        </div>
+
+        <fieldset>
+          <legend>Wheat Weight</legend>
+
+          <div class="warpper">
+
+            <input type="number"
+              id="weight-value"
+              name="weight-value"
+              placeholder="Enter wheat weight"
+              min="0"
+              step="0.01">
+
+            <div class="unit-box">Kg</div>
+
+          </div>
+        </fieldset>
+      </div>
+
+
+      <div class="line"></div>
+
+
+      <!-- Atta Taken -->
+
+      <div class="input-row">
+
+        <div class="circle">
+          <img class="icon" src="icon/wazan.png" alt="Atta">
+        </div>
+
+        <fieldset>
+          <legend>Atta Taken</legend>
+
+          <div class="warpper">
+
+            <input type="number"
+              id="atta-taken"
+              name="atta-taken"
+              placeholder="(If any) "
+              min="0"
+              step="0.01">
+
+            <div class="unit-box">Kg</div>
+
+          </div>
+        </fieldset>
+      </div>
+
+
+      <div class="line"></div>
+
+
+      <!-- Rate Per Kg -->
+
+      <div class="input-row">
+
+        <div class="circle">
+          <img class="icon" src="icon/wheat.png" alt="Rate">
+        </div>
+
+        <fieldset>
+          <legend>Rate Per Kg</legend>
+
+          <div class="warpper">
+
+            <input type="number"
+              id="rate-per-kg"
+              name="rate-per-kg"
+              value="7.5"
+              min="0"
+              step="0.01">
+
+            <div class="unit-box">Rs</div>
+
+          </div>
+        </fieldset>
+      </div>
+
+
+      <div class="line"></div>
+
+
+      <!-- Total Amount -->
+
+      <div class="input-row">
+
+        <div class="circle">
+          <img class="icon" src="icon/cul.png" alt="Calculator">
+        </div>
+
+        <fieldset>
+          <legend>Total Amount</legend>
+
+          <div class="warpper">
+
+            <input type="text"
+              id="total-amount"
+              name="total-amount"
+              placeholder="Auto calculated"
+              readonly>
+
+            <div class="unit-box">Rs</div>
+
+          </div>
+        </fieldset>
+      </div>
+
+
+      <!-- Payment Status -->
+
+      <div class="input-row payment-row">
+
+        <div class="circle">
+          <img class="icon" src="icon/wallet.png" alt="Payment">
+        </div>
+
+        <div class="toggle-container">
+
+          <input type="radio"
+            id="pegged"
+            name="peg-status" value="NotPaid"
+            checked>
+
+          <label for="pegged" class="toggle-btn">
+            Not Paid
+          </label>
+
+
+          <input type="radio"
+            id="not-pegged"
+            name="peg-status"value="Paid">
+
+          <label for="not-pegged" class="toggle-btn">
+            Paid
+          </label>
+
+        </div>
+
+      </div>
+
+
+
+      <!-- Total Atta -->
+
+      <div class="total-atta">
+        <span id="total-atta"></span>
+      </div>
+
+    </form>
+
+  </div>
+
+
+  <!-- Save Button -->
+
+  <div class="save">
+
+    <button
+      type="submit"
+      id="save-button"
+      form="entry-form">
+
+      <h3>Save</h3>
+
+    </button>
+
+  </div>
+  <div id="menuToast" class="menu-status-msg"></div>
+
+  <script src="sync.js"></script>
+  <script src="record.js"></script>
+
+</body>
+</html>
+
+
