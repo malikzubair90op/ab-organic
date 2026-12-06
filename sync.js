@@ -110,7 +110,7 @@ function updateRecordEverywhere(recordId, updatedFields) {
 
   const existingRecord =
     activeList.find((item) => item.id === recordId) ||
-    monthlyList.find((item) => item.id === recordId),
+    monthlyList.find((item) => item.id === recordId);
 
 
   
