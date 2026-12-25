@@ -2,6 +2,7 @@ const CACHE_NAME = "ab-organic-v1";
 
 const PRECACHE_ASSETS = [
   "./",
+  "./new.js",
   "./index.html",
   "./Monthly.html",
   "./new-entry.html",
