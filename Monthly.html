@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Monthly Report - Atta Chakki</title>
+ 
+  <link rel="manifest" href="./manifest.json">
+
+  <style>
+  * {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  overflow-x: hidden;
+  background-color: #FAF7EF;
+  color: #113A2B;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+.page-body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 16px 14px 28px;
+}
+
+.page-main {
+  width: 100%;
+  max-width: 440px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Header & Month Switcher */
+.page-header {
+  text-align: center;
+  padding-top: 2px;
+}
+
+.page-title {
+  margin: 0;
+  font-size: 23px;
+  line-height: 1.25;
+  font-weight: 700;
+  color: #005232;
+}
+
+.page-subtitle {
+  margin: 4px 0 0;
+  font-size: 12.5px;
+  font-weight: 500;
+}
+  color: #2E6F52;
+
+.month-selector-wrapper {
+  position: relative;
+  margin-top: 12px;
+}
+
+.month-bar {
+  background-color: #ffffff;
+  border-radius: 999px;
+  padding: 6px;
+  border: 1px solid #DCEBE3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.month-nav-btn {
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 999px;
+  background-color: #E8F3EE;
+  color: #005232;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.month-nav-btn:disabled {
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.nav-icon {
+  width: 16px;
+  height: 16px;
+  display: block;
+}
+
+.month-trigger {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background-color: transparent;
+  color: #005232;
+  border-radius: 999px;
+  padding: 6px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.calendar-icon,
+.chevron-icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  display: block;
+}
+
+.chevron-icon {
+  color: rgba(0, 82, 50, 0.8);
+}
+
+.month-label {
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dropdown-menu {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  margin-top: 8px;
+  background-color: #ffffff;
+  border-radius: 18px;
+  border: 1px solid #DCEBE3;
+  padding: 6px;
+  z-index: 30;
+  max-height: 240px;
+  overflow-y: auto;
+}
+
+.dropdown-menu.closed {
+  display: none;
+}
+
+.dropdown-menu.open {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+/* Monthly Overview Card (Preserved) */
+.contenr {
+  background-color: #ffffff;
+  width: 90%;
+  max-width: 420px;
+  margin: 20px auto 12px;
+  padding: 18px 10px 10px;
+  border-radius: 16px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  border: 1px solid #f0f0f0;
+  display: flex;
+  flex-direction: column;
+}
+
+.stats-row {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  width: 100%;
+}
+
+.card-item {
+  text-align: center;
+  flex: 1;
+  min-width: 0;
+}
+
+.icon-box {
+  height: 50px;
+  width: 50px;
+  margin: 0 auto 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.icon-box img,
+.card-icon,
+.card-ico {
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.card-item .title {
+  font-size: 13px;
+  color: #0b3c29;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+.card-item .value {
+  font-size: 16px;
+  color: #0b3c29;
+  font-weight: 700;
+}
+
+.divider {
+  width: 1px;
+  height: 90px;
+  background-color: #dcdcdc;
+  flex-shrink: 0;
+}
+
+.app-card-shadow {
+  box-shadow: 0 4px 12px rgba(0, 82, 50, 0.06);
+}
+
+/* Weekly Breakdown Section */
+.weekly-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.weekly-heading-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 4px;
+}
+
+.weekly-title {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #005232;
+}
+
+.week-count-badge {
+  font-size: 9px;
+  font-weight: 600;
+  color: #6B7280;
+}
+
+#weeklyCardsList {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+#weeklyCardsList > div {
+  background-color: #ffffff;
+  border-radius: 16px;
+  padding: 16px;
+  border: 1px solid #FAF7EF;
+  box-shadow: 0 4px 12px rgba(0, 82, 50, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+#weeklyCardsList {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.week-card {
+  background-color: #ffffff;
+  border-radius: 16px;
+  padding: 14px 16px;
+  border: 1px solid #DCEBE3;
+  box-shadow: 0 4px 12px rgba(0, 82, 50, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.week-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.week-card-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #005232;
+  line-height: 1.25;
+}
+
+.week-date-pill {
+  font-size: 11px;
+  font-weight: 600;
+  color: #6B7280;
+  background-color: transparent;
+  border: 1px solid #E5E7EB;
+  border-radius: 999px;
+  padding: 3px 10px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.week-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.week-stat-box {
+  background-color:transparent;
+  border-radius: 12px;
+  padding: 9px 6px;
+  text-align: center;
+  min-width: 0;
+}
+
+.week-stat-label {
+  font-size: 10.5px;
+  font-weight: 500;
+  color: #6B7280;
+  line-height: 1.2;
+}
+
+.week-stat-value {
+  margin-top: 3px;
+  font-size: 14px;
+  font-weight: 800;
+  color: #113A2B;
+  line-height: 1.25;
+}
+
+.week-stat-value.accent {
+  color: #005232;
+}
+
+.week-stat-unit {
+  font-size: 10px;
+  font-weight: 700;
+}
+
+
+
+
+/* Small Mobile Screens */
+@media (max-width: 380px) {
+  .page-body {
+    padding: 12px 10px 24px;
+  }
+
+  .contenr {
+    width: 100%;
+    margin: 12px auto 8px;
+  }
+
+  .month-label {
+    font-size: 13px;
+  }
+
+  #weeklyCardsList .grid {
+    gap: 6px;
+  }
+}
+
+  </style>
+</head>
+<body class="page-body">
+
+  <main class="page-main">
+
+    <!-- Header -->
+    <header class="page-header">
+      <h1 class="page-title">Monthly Report</h1>
+      <p class="page-subtitle">Clear records, simple numbers</p>
+
+      <!-- Month Switcher: < Arrow, Clickable Month Dropdown Trigger, > Arrow -->
+      <div class="month-selector-wrapper" id="monthSelectorWrapper">
+        <div class="month-bar app-card-shadow">
+          <button
+            type="button"
+            id="prevMonthBtn"
+            aria-label="Previous Month"
+            class="month-nav-btn"
+          >
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="15 18 9 12 15 6"/>
+            </svg>
+          </button>
+
+          <button
+            type="button"
+            id="monthDropdownTrigger"
+            aria-haspopup="listbox"
+            aria-expanded="false"
+            class="month-trigger"
+          >
+            <svg class="calendar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+              <line x1="16" y1="2" x2="16" y2="6"/>
+              <line x1="8" y1="2" x2="8" y2="6"/>
+              <line x1="3" y1="10" x2="21" y2="10"/>
+            </svg>
+            <span id="selectedMonthLabel" class="month-label">Loading...</span>
+            <svg id="chevronIcon" class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9"/>
+            </svg>
+          </button>
+
+          <button
+            type="button"
+            id="nextMonthBtn"
+            aria-label="Next Month"
+            class="month-nav-btn"
+          >
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 18 15 12 9 6"/>
+            </svg>
+          </button>
+        </div>
+
+        <div
+          id="monthDropdownMenu"
+          role="listbox"
+          class="dropdown-menu closed app-card-shadow"
+        ></div>
+      </div>
+    </header>
+
+    <!-- Monthly Overview 3-Column Card -->
+    <section aria-label="Monthly Overview">
+      <div id="monthlyOverviewCard" class="contenr smooth-fade">
+        <div class="stats-row">
+          <div class="card-item">
+            <div class="icon-box">
+              <img src="icon/total-en.png" alt="Total Entries" />
+            </div>
+            <div class="title">Total Entries</div>
+            <div id="summaryEntries" class="value">#0</div>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="card-item">
+            <div class="icon-box">
+              <img src="icon/wazan.png" alt="Total Wheat" />
+            </div>
+            <div class="title">Total Wheat</div>
+            <div id="summaryWheat" class="value">0<span>Kg</span></div>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="card-item">
+            <div class="icon-box">
+              <img src="icon/wheat.png" alt="Total Amount" />
+            </div>
+            <div class="title">Total Amount</div>
+            <div id="summaryAmount" class="value">0<span>Rs</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Weekly Breakdown Section -->
+    <section aria-labelledby="weeklyBreakdownTitle" class="weekly-section">
+      <div class="weekly-heading-row">
+        <h2 id="weeklyBreakdownTitle" class="weekly-title">Weekly Breakdown</h2>
+        <span id="weekCountBadge" class="week-count-badge">0 Weeks</span>
+      </div>
+
+      <div id="weeklyCardsList" class="weekly-cards-list"></div>
+    </section>
+
+  </main>
+
+
+  <script src="sync.js"></script>
+  <script>
+    const REPORT_KEYS = {
+      CUSTOMER: 'customerRecords',
+      MONTHLY: 'monthlyReportRecords'
+    };
+
+    const MONTH_NAMES_FULL = [
+      'January', 'February', 'March', 'April', 'May', 'June',
+      'July', 'August', 'September', 'October', 'November', 'December'
+    ];
+
+    const MONTH_NAMES_SHORT = [
+      'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
+      'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'
+    ];
+
+    function readList(key) {
+      try {
+        const raw = localStorage.getItem(key);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function parseRecordDate(record) {
+      if (record && record.timestamp) {
+        const d = new Date(Number(record.timestamp));
+        if (!Number.isNaN(d.getTime())) return d;
+      }
+      if (record && record.date) {
+        const parts = String(record.date).split(/[\/.-]/);
+        if (parts.length === 3) {
+          const a = parseInt(parts[0], 10);
+          const b = parseInt(parts[1], 10);
+          const c = parseInt(parts[2], 10);
+          if (c > 1000) {
+            const dmy = new Date(c, b - 1, a);
+            if (!Number.isNaN(dmy.getTime()) && dmy.getMonth() === b - 1) return dmy;
+            const mdy = new Date(c, a - 1, b);
+            if (!Number.isNaN(mdy.getTime())) return mdy;
+          }
+        }
+        const parsed = new Date(record.date);
+        if (!Number.isNaN(parsed.getTime())) return parsed;
+      }
+      return new Date();
+    }
+
+    function getDaysInMonth(year, monthIndex) {
+      return new Date(year, monthIndex + 1, 0).getDate();
+    }
+
+    // Builds months dynamically from earliest record (or current month) up to TODAY's month only
+    function buildAvailableMonths(monthlyRecords) {
+      const now = new Date();
+      const maxYear = now.getFullYear();
+      const maxMonth = now.getMonth();
+
+      let minYear = maxYear;
+      let minMonth = maxMonth;
+
+      monthlyRecords.forEach((rec) => {
+        const dt = parseRecordDate(rec);
+        const y = dt.getFullYear();
+        const m = dt.getMonth();
+        // Ignore any future dates beyond today
+        if (y > maxYear || (y === maxYear && m > maxMonth)) return;
+        if (y < minYear || (y === minYear && m < minMonth)) {
+          minYear = y;
+          minMonth = m;
+        }
+      });
+
+      const months = [];
+      let y = minYear;
+      let m = minMonth;
+
+      while (y < maxYear || (y === maxYear && m <= maxMonth)) {
+        months.push({
+          year: y,
+          monthIndex: m,
+          label: `${MONTH_NAMES_FULL[m]} ${y}`,
+          days: getDaysInMonth(y, m)
+        });
+        m++;
+        if (m > 11) {
+          m = 0;
+          y++;
+        }
+      }
+
+      return months;
+    }
+
+    // Builds week buckets: for current month, only weeks that have started/passed (startDay <= today.getDate())
+    function buildWeekBuckets(year, monthIndex, totalDays) {
+      const now = new Date();
+      const isCurrentMonth = year === now.getFullYear() && monthIndex === now.getMonth();
+      const maxAllowedDay = isCurrentMonth ? now.getDate() : totalDays;
+
+      const mShort = MONTH_NAMES_SHORT[monthIndex] || '';
+      const buckets = [];
+      let weekNum = 1;
+
+      for (let startDay = 1; startDay <= totalDays; startDay += 7) {
+        if (isCurrentMonth && startDay > maxAllowedDay) {
+          break;
+        }
+        const endDay = Math.min(startDay + 6, totalDays);
+        const sStr = String(startDay).padStart(2, '0');
+        const eStr = String(endDay).padStart(2, '0');
+
+        buckets.push({
+          weekLabel: `Week ${weekNum}`,
+          dateRange: `${sStr} - ${eStr} ${mShort}`,
+          startDay,
+          endDay,
+          entries: 0,
+          weight: 0,
+          amount: 0
+        });
+        weekNum++;
+      }
+
+      return buckets;
+    }
+
+    let availableMonths = [];
+    let currentMonthIdx = 0;
+    let isDropdownOpen = false;
+
+    const prevMonthBtn = document.getElementById('prevMonthBtn');
+    const nextMonthBtn = document.getElementById('nextMonthBtn');
+    const monthDropdownTrigger = document.getElementById('monthDropdownTrigger');
+    const selectedMonthLabel = document.getElementById('selectedMonthLabel');
+    const chevronIcon = document.getElementById('chevronIcon');
+    const monthDropdownMenu = document.getElementById('monthDropdownMenu');
+    const monthSelectorWrapper = document.getElementById('monthSelectorWrapper');
+
+    const monthlyOverviewCard = document.getElementById('monthlyOverviewCard');
+    const summaryEntries = document.getElementById('summaryEntries');
+    const summaryWheat = document.getElementById('summaryWheat');
+    const summaryAmount = document.getElementById('summaryAmount');
+    const weeklyCardsList = document.getElementById('weeklyCardsList');
+    const weekCountBadge = document.getElementById('weekCountBadge');
+
+    function formatNum(val) {
+      const num = Number(val) || 0;
+      return Number.isInteger(num)
+        ? num.toLocaleString('en-US')
+        : num.toLocaleString('en-US', { maximumFractionDigits: 1 });
+    }
+
+    function setDropdownState(open) {
+      isDropdownOpen = open;
+      monthDropdownTrigger.setAttribute('aria-expanded', String(open));
+      if (open) {
+        monthDropdownMenu.classList.remove('closed');
+        monthDropdownMenu.classList.add('open');
+        chevronIcon.style.transform = 'rotate(180deg)';
+      } else {
+        monthDropdownMenu.classList.remove('open');
+        monthDropdownMenu.classList.add('closed');
+        chevronIcon.style.transform = 'rotate(0deg)';
+      }
+    }
+
+    function renderDropdownOptions() {
+      monthDropdownMenu.innerHTML = '';
+      availableMonths.forEach((mObj, idx) => {
+        const isSelected = idx === currentMonthIdx;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.role = 'option';
+        btn.setAttribute('aria-selected', String(isSelected));
+        btn.className = `w-full text-left px-3.5 py-2.5 rounded-xl text-[13px] flex items-center justify-between transition-colors cursor-pointer ${
+          isSelected
+            ? 'bg-[#E8F3EE] text-[#005232] font-bold'
+            : 'text-[#222222] font-medium hover:bg-[#F7F6EE]'
+        }`;
+        btn.innerHTML = `
+          <span>${mObj.label}</span>
+          ${isSelected ? `<svg class="w-4 h-4 text-[#005232]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>` : ''}
+        `;
+        btn.addEventListener('click', () => {
+          currentMonthIdx = idx;
+          setDropdownState(false);
+          renderMonthlyReport();
+        });
+        monthDropdownMenu.appendChild(btn);
+      });
+    }
+
+    function renderMonthlyReport() {
+      const monthlyRecords = readList(REPORT_KEYS.MONTHLY);
+      availableMonths = buildAvailableMonths(monthlyRecords);
+
+      if (currentMonthIdx >= availableMonths.length) {
+        currentMonthIdx = availableMonths.length - 1;
+      }
+      if (currentMonthIdx < 0) {
+        currentMonthIdx = 0;
+      }
+
+      const activeMonth = availableMonths[currentMonthIdx];
+      selectedMonthLabel.textContent = activeMonth.label;
+      prevMonthBtn.disabled = currentMonthIdx === 0;
+      nextMonthBtn.disabled = currentMonthIdx >= availableMonths.length - 1;
+
+      const monthFiltered = monthlyRecords.filter((rec) => {
+        const dt = parseRecordDate(rec);
+        return dt.getFullYear() === activeMonth.year && dt.getMonth() === activeMonth.monthIndex;
+      });
+
+      const weekBuckets = buildWeekBuckets(activeMonth.year, activeMonth.monthIndex, activeMonth.days);
+      let totalEntries = 0;
+      let totalWeight = 0;
+      let totalAmount = 0;
+
+      monthFiltered.forEach((rec) => {
+        const dt = parseRecordDate(rec);
+        const day = dt.getDate();
+        const w = Number(rec.weight) || 0;
+        const amt = Number(rec.totalAmount) || 0;
+
+        totalEntries += 1;
+        totalWeight += w;
+        totalAmount += amt;
+
+        const bucket = weekBuckets.find((b) => day >= b.startDay && day <= b.endDay);
+        if (bucket) {
+          bucket.entries += 1;
+          bucket.weight += w;
+          bucket.amount += amt;
+        }
+      });
+
+      summaryEntries.textContent = formatNum(totalEntries);
+      summaryWheat.innerHTML = `${formatNum(totalWeight)} <span class="text-[11px] font-bold">Kg</span>`;
+      summaryAmount.innerHTML = `${formatNum(totalAmount)} <span class="text-[11px] font-bold">Rs</span>`;
+      weekCountBadge.textContent = `${weekBuckets.length} ${weekBuckets.length === 1 ? 'Week' : 'Weeks'}`;
+
+      weeklyCardsList.innerHTML = '';
+weekBuckets.forEach((wk) => {
+  const card = document.createElement('div');
+  card.className = 'week-card';
+  card.innerHTML = `
+    <div class="week-card-header">
+      <span class="week-card-title">${wk.weekLabel}</span>
+      <span class="week-date-pill">${wk.dateRange}</span>
+    </div>
+    <div class="week-stats-grid">
+      <div class="week-stat-box">
+        <div class="week-stat-label">Entries</div>
+        <div class="week-stat-value">${formatNum(wk.entries)}</div>
+      </div>
+      <div class="week-stat-box">
+        <div class="week-stat-label">wheight</div>
+        <div class="week-stat-value accent">${formatNum(wk.weight)} <span class="week-stat-unit">Kg</span></div>
+      </div>
+      <div class="week-stat-box">
+        <div class="week-stat-label">Amount</div>
+        <div class="week-stat-value accent">${formatNum(wk.amount)} <span class="week-stat-unit">Rs</span></div>
+      </div>
+    </div>
+  `;
+  weeklyCardsList.appendChild(card);
+});
+
+
+      monthlyOverviewCard.classList.remove('smooth-fade');
+      void monthlyOverviewCard.offsetWidth;
+      monthlyOverviewCard.classList.add('smooth-fade');
+      renderDropdownOptions();
+    }
+
+    prevMonthBtn.addEventListener('click', () => {
+      if (currentMonthIdx > 0) {
+        currentMonthIdx--;
+        renderMonthlyReport();
+      }
+    });
+
+    nextMonthBtn.addEventListener('click', () => {
+      if (currentMonthIdx < availableMonths.length - 1) {
+        currentMonthIdx++;
+        renderMonthlyReport();
+      }
+    });
+
+    monthDropdownTrigger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setDropdownState(!isDropdownOpen);
+    });
+
+    document.addEventListener('click', (e) => {
+      if (isDropdownOpen && !monthSelectorWrapper.contains(e.target)) {
+        setDropdownState(false);
+      }
+    });
+
+    window.addEventListener('storage', renderMonthlyReport);
+    document.addEventListener('DOMContentLoaded', () => {
+      const records = readList(REPORT_KEYS.MONTHLY);
+      availableMonths = buildAvailableMonths(records);
+      currentMonthIdx = Math.max(0, availableMonths.length - 1);
+      renderMonthlyReport();
+    });
+  </script>
+
+<script src="./sw-register.js"></script>
+</body>
+</html>
