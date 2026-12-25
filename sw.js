@@ -1,4 +1,4 @@
-const CACHE_NAME = "ab-organic-v1";
+const CACHE_NAME = "ab-organic-v2.0";
 
 const PRECACHE_ASSETS = [
   "./",
